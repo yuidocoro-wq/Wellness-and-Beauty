@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>やんばる守成クラブ 美容・健康チーム｜あなたの美と健康をチームでサポート</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Noto Sans JP', sans-serif; background-color: #f8fafc; }
+        .font-outfit { font-family: 'Outfit', sans-serif; }
+
+        /* ── お悩みワンタップボタン ── */
+        .need-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 2px;
+            padding: 12px 14px;
+            border-radius: 16px;
+            border: 1.5px solid #e2e8f0;
+            background: #fff;
+            text-align: left;
+            transition: all 0.18s ease;
+            cursor: pointer;
+            width: 100%;
+        }
+        .need-btn .need-emoji { font-size: 20px; line-height: 1; }
+        .need-btn .need-label { font-size: 13px; font-weight: 900; color: #1e293b; line-height: 1.3; }
+        .need-btn .need-sub { font-size: 9.5px; color: #94a3b8; font-weight: 500; line-height: 1.3; }
+        .need-btn:active { transform: scale(0.97); }
+        .need-btn.active {
+            background: #003366;
+            border-color: #003366;
+            box-shadow: 0 4px 14px rgba(0,51,102,0.28);
+        }
+        .need-btn.active .need-label { color: #fff; }
+        .need-btn.active .need-sub { color: #b8c9de; }
+
+        /* ── Photo Hero Card ── */
+        .member-card { transition: opacity 0.3s ease, transform 0.3s ease; }
+
+        .hero-photo-wrap {
+            position: relative;
+            height: 220px;
+            overflow: hidden;
+            cursor: pointer;
+            background: #1e293b;
+        }
+        .hero-photo-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top center;
+            transition: transform 0.4s ease;
+            display: block;
+        }
+        .hero-photo-wrap:active img { transform: scale(1.03); }
+
+        .hero-overlay {
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.82) 0%, rgba(0,0,0,0.35) 55%, transparent 100%);
+            padding: 28px 16px 16px;
+            pointer-events: none;
+        }
+        .photo-count-badge {
+            position: absolute;
+            top: 10px; right: 10px;
+            background: rgba(0,0,0,0.52);
+            color: #fff;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 3px 9px;
+            border-radius: 20px;
+            backdrop-filter: blur(6px);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            pointer-events: none;
+        }
+        .view-hint {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            margin-top: 8px;
+            background: rgba(255,255,255,0.18);
+            backdrop-filter: blur(6px);
+            color: #fff;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.25);
+        }
+
+        /* 特典リボン */
+        .benefit-ribbon {
+            position: absolute;
+            top: 10px; left: 0;
+            background: linear-gradient(90deg, #f59e0b, #f97316);
+            color: #fff;
+            font-size: 10px;
+            font-weight: 900;
+            padding: 4px 12px 4px 10px;
+            border-radius: 0 20px 20px 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+            pointer-events: none;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        /* キャッチコピー */
+        .catch-line {
+            font-size: 13px;
+            font-weight: 900;
+            color: #003366;
+            line-height: 1.5;
+        }
+
+        /* ── Modal ── */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.88);
+            z-index: 200;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.28s ease;
+        }
+        .modal-overlay.open { opacity: 1; pointer-events: all; }
+        .modal-sheet {
+            background: #fff;
+            width: 100%;
+            max-width: 448px;
+            max-height: 94vh;
+            border-radius: 24px 24px 0 0;
+            display: flex;
+            flex-direction: column;
+            transform: translateY(48px);
+            transition: transform 0.32s cubic-bezier(0.34, 1.1, 0.64, 1);
+            overflow: hidden;
+        }
+        .modal-overlay.open .modal-sheet { transform: translateY(0); }
+        .modal-scroll { overflow-y: auto; flex: 1; }
+        .modal-scroll::-webkit-scrollbar { display: none; }
+
+        /* Carousel */
+        .carousel-wrap {
+            position: relative;
+            overflow: hidden;
+            aspect-ratio: 4 / 3;
+            background: #000;
+            flex-shrink: 0;
+        }
+        .carousel-track {
+            display: flex;
+            height: 100%;
+            will-change: transform;
+            transition: transform 0.35s ease;
+        }
+        .carousel-track img {
+            flex-shrink: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255,255,255,0.22);
+            backdrop-filter: blur(6px);
+            color: #fff;
+            border: 1px solid rgba(255,255,255,0.3);
+            width: 38px; height: 38px;
+            border-radius: 50%;
+            font-size: 13px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+            transition: background 0.2s;
+        }
+        .carousel-btn:active { background: rgba(255,255,255,0.42); }
+        .carousel-btn.prev { left: 10px; }
+        .carousel-btn.next { right: 10px; }
+        .slide-counter {
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0,0,0,0.48);
+            color: #fff;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 2px 12px;
+            border-radius: 20px;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        /* Thumbnail strip */
+        .thumb-strip {
+            display: flex;
+            gap: 4px;
+            overflow-x: auto;
+            padding: 8px 12px;
+            background: #0f172a;
+            flex-shrink: 0;
+        }
+        .thumb-strip::-webkit-scrollbar { display: none; }
+        .thumb-strip img {
+            width: 46px; height: 46px;
+            object-fit: cover;
+            border-radius: 6px;
+            cursor: pointer;
+            opacity: 0.5;
+            transition: opacity 0.2s, border-color 0.2s;
+            flex-shrink: 0;
+            border: 2px solid transparent;
+        }
+        .thumb-strip img.active { opacity: 1; border-color: #fff; }
+
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="text-slate-800 min-h-screen">
+
+    <div class="max-w-md mx-auto min-h-screen flex flex-col relative shadow-xl bg-white border-x border-slate-200">
+
+        <!-- ── Header ── -->
+        <header class="px-6 pt-7 pb-6 bg-[#003366] text-white relative overflow-hidden">
+            <div class="absolute -right-8 -top-8 w-32 h-32 rounded-full bg-white/5"></div>
+            <div class="absolute -left-10 bottom-0 w-24 h-24 rounded-full bg-white/5"></div>
+
+            <p class="text-[10px] text-center text-slate-300 font-bold tracking-widest relative">やんばる守成クラブ 美容・健康チーム</p>
+
+            <h1 class="text-[22px] font-black text-center mt-3 leading-snug relative">
+                あなたの美と健康を、<br>チームでサポートします。
+            </h1>
+            <p class="text-xs text-center text-slate-200 mt-3 leading-relaxed relative">
+                肩こりも、疲れも、後回しにしがちなあなたへ。<br>
+                <strong class="text-amber-300">悩みをタップするだけ</strong>で、顔の見える専門家が見つかります。
+            </p>
+
+            <!-- 信頼バー -->
+            <div class="flex justify-center gap-2 mt-4 relative">
+                <span class="px-2.5 py-1 rounded-full text-[9px] font-bold bg-white/12 border border-white/20 flex items-center gap-1">
+                    <i class="fa-solid fa-circle-check text-emerald-400"></i> 守成会員のみ掲載
+                </span>
+                <span class="px-2.5 py-1 rounded-full text-[9px] font-bold bg-white/12 border border-white/20 flex items-center gap-1">
+                    <i class="fa-solid fa-gift text-amber-300"></i> 全員に会員特典
+                </span>
+                <span class="px-2.5 py-1 rounded-full text-[9px] font-bold bg-white/12 border border-white/20 flex items-center gap-1">
+                    <i class="fa-solid fa-truck text-sky-300"></i> 出張対応あり
+                </span>
+            </div>
+        </header>
+
+        <!-- ── Main ── -->
+        <main class="flex-1 p-4 pb-28 space-y-6">
+
+            <!-- ① お悩みワンタップ検索 -->
+            <section class="space-y-2.5">
+                <h2 class="text-sm font-black text-slate-800 flex items-center gap-1.5">
+                    <i class="fa-solid fa-hand-pointer text-amber-500"></i> いま、どんなお悩みですか？
+                </h2>
+                <p class="text-[10px] text-slate-400 font-medium -mt-1">タップ1回で、頼れる専門家が絞り込まれます</p>
+
+                <div class="grid grid-cols-2 gap-2">
+                    <button class="need-btn" id="need-karada" onclick="selectNeed('karada')">
+                        <span class="need-emoji">💆</span>
+                        <span class="need-label">肩・腰・姿勢が<br>つらい</span>
+                        <span class="need-sub">デスクワーク・運転続きの方に</span>
+                    </button>
+                    <button class="need-btn" id="need-tsukare" onclick="selectNeed('tsukare')">
+                        <span class="need-emoji">😮‍💨</span>
+                        <span class="need-label">疲れが抜けない<br>眠れない</span>
+                        <span class="need-sub">がんばりすぎのあなたに</span>
+                    </button>
+                    <button class="need-btn" id="need-mukumi" onclick="selectNeed('mukumi')">
+                        <span class="need-emoji">✨</span>
+                        <span class="need-label">むくみ・冷え<br>ご褒美ケア</span>
+                        <span class="need-sub">ご自身にも、奥様への贈り物にも</span>
+                    </button>
+                    <button class="need-btn" id="need-undo" onclick="selectNeed('undo')">
+                        <span class="need-emoji">🏃</span>
+                        <span class="need-label">運動不足<br>体力が心配</span>
+                        <span class="need-sub">動ける身体は一生の投資</span>
+                    </button>
+                    <button class="need-btn" id="need-hada" onclick="selectNeed('hada')">
+                        <span class="need-emoji">🌿</span>
+                        <span class="need-label">お肌・食から<br>健康に</span>
+                        <span class="need-sub">スキンケア・発酵・食生活</span>
+                    </button>
+                    <button class="need-btn" id="need-pr" onclick="selectNeed('pr')">
+                        <span class="need-emoji">📣</span>
+                        <span class="need-label">会社のPR<br>イベント・観光</span>
+                        <span class="need-sub">ラジオ出演・司会・地域体験</span>
+                    </button>
+                </div>
+
+                <div class="flex items-center justify-between pt-1">
+                    <p id="result-count" class="text-xs font-bold text-slate-500">
+                        <i class="fa-solid fa-user-group text-[#003366]"></i> 4名の専門家を表示中
+                    </p>
+                    <button onclick="selectNeed('all')" class="text-[10px] text-blue-600 font-bold hover:underline">すべて表示に戻す</button>
+                </div>
+            </section>
+
+            <!-- 使い方2WAY -->
+            <section class="grid grid-cols-2 gap-2">
+                <div class="p-3 rounded-2xl bg-emerald-50 border border-emerald-100">
+                    <p class="text-[10px] font-black text-emerald-700 flex items-center gap-1"><i class="fa-solid fa-user"></i> 自分が受けたい</p>
+                    <p class="text-[10px] text-emerald-800 mt-1 leading-relaxed">そのまま <strong>LINE・Instagramで相談</strong>。「守成クラブを見た」で特典が受けられます。</p>
+                </div>
+                <div class="p-3 rounded-2xl bg-sky-50 border border-sky-100">
+                    <p class="text-[10px] font-black text-sky-700 flex items-center gap-1"><i class="fa-solid fa-share-nodes"></i> 仲間に紹介したい</p>
+                    <p class="text-[10px] text-sky-800 mt-1 leading-relaxed"><strong>「紹介文コピー」</strong>を押してLINEに貼るだけ。30秒で紹介完了です。</p>
+                </div>
+            </section>
+
+            <!-- ── Members list ── -->
+            <section id="members-list" class="space-y-5">
+
+                <!-- ① ゆいどころ整体 -->
+                <div class="member-card rounded-2xl overflow-hidden border border-slate-200 shadow-md bg-white"
+                     data-needs="karada,tsukare,mukumi">
+
+                    <div class="hero-photo-wrap" onclick="openModal('yuidocoro')">
+                        <img src="画像/写真　美容と健康/比嘉夏希さん写真/LINE_ALBUM_顔写真、ポスター・コンテンツ素材用_260630_1.jpg"
+                             alt="ゆいどころ整体 比嘉夏希" loading="lazy">
+                        <div class="benefit-ribbon"><i class="fa-solid fa-gift"></i> 会員特典：出張料無料</div>
+                        <div class="photo-count-badge">
+                            <i class="fa-solid fa-images" style="font-size:9px;"></i> 12枚
+                        </div>
+                        <div class="hero-overlay">
+                            <h3 class="text-white font-black text-xl leading-tight drop-shadow">ゆいどころ整体</h3>
+                            <p class="text-white/75 text-xs mt-0.5 font-medium">比嘉 夏希</p>
+                            <div class="view-hint mt-2">
+                                <i class="fa-solid fa-images" style="font-size:9px;"></i> 施術写真・詳細を見る
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-4 space-y-3">
+                        <p class="catch-line">デスクワークと運転続きの肩・腰に。<br>プロが会社やご自宅まで伺います。</p>
+                        <div class="flex flex-wrap gap-1">
+                            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-blue-100 text-blue-800 border border-blue-200">肩こり・腰痛・姿勢</span>
+                            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-rose-100 text-rose-800 border border-rose-200">むくみ・疲労回復</span>
+                        </div>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            肩こり・腰痛・産後の痛み・不眠・疲労回復を<strong>筋膜ケア</strong>でアプローチ。<br>
+                            <span class="text-slate-400 text-[10px]">📍 北中城村サロン ／ 県内全域出張可</span>
+                        </p>
+                        <a href="https://lin.ee/yCRg3GX" target="_blank" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-white font-black text-sm flex items-center justify-center gap-2 active:scale-[0.98] transition-all shadow-sm">
+                            <i class="fa-brands fa-line text-base"></i> LINEで気軽に相談する
+                        </a>
+                        <div class="flex gap-2">
+                            <button onclick="copyReferral('ゆいどころ整体')" class="flex-1 py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs flex items-center justify-center gap-1.5 active:scale-[0.97] transition-all border border-slate-200">
+                                <i class="fa-solid fa-copy"></i> 仲間へ紹介文コピー
+                            </button>
+                            <button onclick="openModal('yuidocoro')" class="py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-xs flex items-center justify-center border border-slate-200" title="写真ギャラリー">
+                                <i class="fa-solid fa-images"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ② レナ沖縄出張トレーナー -->
+                <div class="member-card rounded-2xl overflow-hidden border border-slate-200 shadow-md bg-white"
+                     data-needs="karada,tsukare,undo">
+
+                    <div class="hero-photo-wrap" onclick="openModal('rena')">
+                        <img src="画像/写真　美容と健康/又吉レナさん写真/LINE_ALBUM_レナ沖縄出張トレーナー_260630_8.jpg"
+                             style="object-position: 50% 28%;"
+                             alt="レナ沖縄出張トレーナー 又吉レナ" loading="lazy">
+                        <div class="benefit-ribbon"><i class="fa-solid fa-gift"></i> 「守成を見た」で特典</div>
+                        <div class="photo-count-badge">
+                            <i class="fa-solid fa-images" style="font-size:9px;"></i> 8枚
+                        </div>
+                        <div class="hero-overlay">
+                            <h3 class="text-white font-black text-xl leading-tight drop-shadow">レナ沖縄出張トレーナー🤸</h3>
+                            <p class="text-white/75 text-xs mt-0.5 font-medium">又吉 レナ</p>
+                            <div class="view-hint mt-2">
+                                <i class="fa-solid fa-images" style="font-size:9px;"></i> 写真・詳細を見る
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-4 space-y-3">
+                        <p class="catch-line">ゴルフも仕事も、動ける身体が資本。<br>あなた専属のトレーナーが出張します。</p>
+                        <div class="flex flex-wrap gap-1">
+                            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-green-100 text-green-800 border border-green-200">運動不足・体力づくり</span>
+                            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-blue-100 text-blue-800 border border-blue-200">肩こり・腰痛・姿勢</span>
+                        </div>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            身体機能改善と、日常・ライフ・スポーツの<strong>パフォーマンスアップ</strong>を専門にサポート。<br>
+                            <span class="text-slate-400 text-[10px]">📍 沖縄県内外出張可</span>
+                        </p>
+                        <a href="https://www.instagram.com/rena_trainer.oki" target="_blank" class="w-full py-3 rounded-xl bg-gradient-to-r from-orange-500 via-pink-500 to-purple-600 text-white font-black text-sm flex items-center justify-center gap-2 active:scale-[0.98] transition-all shadow-sm">
+                            <i class="fa-brands fa-instagram text-base"></i> Instagramで相談する
+                        </a>
+                        <div class="flex gap-2">
+                            <button onclick="copyReferral('レナ沖縄出張トレナ')" class="flex-1 py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs flex items-center justify-center gap-1.5 active:scale-[0.97] transition-all border border-slate-200">
+                                <i class="fa-solid fa-copy"></i> 仲間へ紹介文コピー
+                            </button>
+                            <button onclick="openModal('rena')" class="py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-xs flex items-center justify-center border border-slate-200" title="写真ギャラリー">
+                                <i class="fa-solid fa-images"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ③ ANRINプロダクション -->
+                <div class="member-card rounded-2xl overflow-hidden border border-slate-200 shadow-md bg-white"
+                     data-needs="tsukare,undo,hada,pr">
+
+                    <div class="hero-photo-wrap" onclick="openModal('anrin')">
+                        <img src="画像/写真　美容と健康/あゆなさん写真/LINE_ALBUM_顔写真、ポスター・コンテンツ素材用_260630_1.jpg"
+                             style="object-position: 50% 42%;"
+                             alt="ANRINプロダクション 紫あゆな" loading="lazy">
+                        <div class="benefit-ribbon"><i class="fa-solid fa-gift"></i> ラジオに優先ゲスト出演</div>
+                        <div class="photo-count-badge">
+                            <i class="fa-solid fa-images" style="font-size:9px;"></i> 3枚
+                        </div>
+                        <div class="hero-overlay">
+                            <h3 class="text-white font-black text-xl leading-tight drop-shadow">ANRINプロダクション</h3>
+                            <p class="text-white/75 text-xs mt-0.5 font-medium">紫あゆな</p>
+                            <div class="view-hint mt-2">
+                                <i class="fa-solid fa-images" style="font-size:9px;"></i> 写真・詳細を見る
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-4 space-y-3">
+                        <p class="catch-line">ラジオ出演で、あなたの会社をPR。<br>健康×発信の頼れるパートナー。</p>
+                        <div class="flex flex-wrap gap-1">
+                            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-purple-100 text-purple-800 border border-purple-200">ラジオ・司会・発信</span>
+                            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-100 text-amber-800 border border-amber-200">健康・栄養・体質改善</span>
+                            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-cyan-100 text-cyan-800 border border-cyan-200">観光・通訳・英語</span>
+                        </div>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            ラジオ（健康のための栄養研究・体質改善）・司会・通訳・英語教室で幅広く活躍。<br>
+                            <span class="text-slate-400 text-[10px]">📍 読谷村、沖縄市、那覇市、津堅島、浦添市</span>
+                        </p>
+                        <a href="https://www.instagram.com/369murasakiayuna" target="_blank" class="w-full py-3 rounded-xl bg-gradient-to-r from-orange-500 via-pink-500 to-purple-600 text-white font-black text-sm flex items-center justify-center gap-2 active:scale-[0.98] transition-all shadow-sm">
+                            <i class="fa-brands fa-instagram text-base"></i> Instagram DMで相談する
+                        </a>
+                        <div class="flex gap-2">
+                            <button onclick="copyReferral('anrinプロダクシ')" class="flex-1 py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs flex items-center justify-center gap-1.5 active:scale-[0.97] transition-all border border-slate-200">
+                                <i class="fa-solid fa-copy"></i> 仲間へ紹介文コピー
+                            </button>
+                            <button onclick="openModal('anrin')" class="py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-xs flex items-center justify-center border border-slate-200" title="写真ギャラリー">
+                                <i class="fa-solid fa-images"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ④ 出張エステ〜Mirror〜 -->
+                <div class="member-card rounded-2xl overflow-hidden border border-slate-200 shadow-md bg-white"
+                     data-needs="karada,tsukare,mukumi,hada">
+
+                    <div class="hero-photo-wrap" onclick="openModal('mirror')">
+                        <img src="画像/写真　美容と健康/絵理子さん写真/LINE_ALBUM_顔写真、ポスター・コンテンツ素材用_260630_3.jpg"
+                             style="object-position: 50% 53%;"
+                             alt="出張エステ〜Mirror〜 具志堅絵理子" loading="lazy">
+                        <div class="benefit-ribbon"><i class="fa-solid fa-gift"></i> 守成クラブ割引あり</div>
+                        <div class="photo-count-badge">
+                            <i class="fa-solid fa-images" style="font-size:9px;"></i> 3枚
+                        </div>
+                        <div class="hero-overlay">
+                            <h3 class="text-white font-black text-xl leading-tight drop-shadow">出張エステ〜Mirror〜</h3>
+                            <p class="text-white/75 text-xs mt-0.5 font-medium">具志堅 絵理子</p>
+                            <div class="view-hint mt-2">
+                                <i class="fa-solid fa-images" style="font-size:9px;"></i> 施術写真・詳細を見る
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-4 space-y-3">
+                        <p class="catch-line">頑張るご自身と、大切なご家族へ。<br>ご褒美エステが自宅に届きます。</p>
+                        <div class="flex flex-wrap gap-1">
+                            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-rose-100 text-rose-800 border border-rose-200">むくみ・オイルトリートメント</span>
+                        </div>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            <strong>姿勢調整オイルトリートメント</strong>で、むくみと疲れを優しくリセット。<br>
+                            <span class="text-slate-400 text-[10px]">📍 名護市サロン ／ 沖縄県内出張OK</span>
+                        </p>
+                        <a href="https://www.instagram.com/mirror_eriko." target="_blank" class="w-full py-3 rounded-xl bg-gradient-to-r from-orange-500 via-pink-500 to-purple-600 text-white font-black text-sm flex items-center justify-center gap-2 active:scale-[0.98] transition-all shadow-sm">
+                            <i class="fa-brands fa-instagram text-base"></i> Instagramで相談する
+                        </a>
+                        <div class="flex gap-2">
+                            <button onclick="copyReferral('出張エステmirro')" class="flex-1 py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs flex items-center justify-center gap-1.5 active:scale-[0.97] transition-all border border-slate-200">
+                                <i class="fa-solid fa-copy"></i> 仲間へ紹介文コピー
+                            </button>
+                            <button onclick="openModal('mirror')" class="py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-xs flex items-center justify-center border border-slate-200" title="写真ギャラリー">
+                                <i class="fa-solid fa-images"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- 空表示 -->
+            <div id="empty-state" class="hidden text-center py-10 space-y-3">
+                <p class="text-3xl">🔍</p>
+                <p class="text-sm font-bold text-slate-600">該当する専門家が見つかりませんでした</p>
+                <button onclick="selectNeed('all')" class="px-5 py-2 rounded-full bg-[#003366] text-white text-xs font-bold">すべて表示に戻す</button>
+            </div>
+
+            <!-- 締めのひとこと -->
+            <section class="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-center space-y-1.5">
+                <p class="text-xs font-black text-slate-700">身体のメンテナンスも、仕事のうち。</p>
+                <p class="text-[10px] text-slate-500 leading-relaxed">
+                    同じ守成クラブの仲間だから、顔が見えて安心。<br>
+                    社員の福利厚生や、大切な方への贈り物にもご活用ください。
+                </p>
+            </section>
+        </main>
+
+        <!-- ── Toast ── -->
+        <div id="toast" class="fixed bottom-24 left-1/2 -translate-x-1/2 px-4 py-2 bg-slate-900 text-white text-xs font-bold rounded-full shadow-lg opacity-0 transition-opacity duration-300 pointer-events-none flex items-center gap-1.5 z-50 border border-slate-700">
+            <i class="fa-solid fa-circle-check text-emerald-400"></i> 紹介文をコピーしました！LINEに貼り付けてください
+        </div>
+
+        <!-- ── Footer nav ── -->
+        <footer class="fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-white/95 backdrop-blur-md border-t border-slate-200 grid grid-cols-3 py-3 text-center z-50">
+            <button onclick="selectNeed('all'); window.scrollTo({top:0,behavior:'smooth'})" class="text-slate-800 flex flex-col items-center justify-center gap-0.5">
+                <i class="fa-solid fa-users text-lg text-[#003366]"></i>
+                <span class="text-[9px] font-bold">メンバー一覧</span>
+            </button>
+            <a href="https://line.me" target="_blank" class="text-slate-500 hover:text-slate-800 flex flex-col items-center justify-center gap-0.5">
+                <i class="fa-solid fa-envelope text-lg"></i>
+                <span class="text-[9px] font-bold">グループへ相談</span>
+            </a>
+            <button onclick="alert('福利厚生プランのご相談は、グループ公式LINEへお問い合わせください。')" class="text-slate-500 hover:text-slate-800 flex flex-col items-center justify-center gap-0.5">
+                <i class="fa-solid fa-building text-lg"></i>
+                <span class="text-[9px] font-bold">福利厚生導入</span>
+            </button>
+        </footer>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════ -->
+    <!-- Photo Gallery Modal                            -->
+    <!-- ═══════════════════════════════════════════════ -->
+    <div id="modal" class="modal-overlay" onclick="handleModalBgClick(event)">
+        <div class="modal-sheet" id="modal-sheet">
+
+            <div class="flex items-center justify-between px-4 py-3 border-b border-slate-100 flex-shrink-0">
+                <div id="modal-title-area">
+                    <p id="modal-name" class="font-black text-base text-slate-900"></p>
+                    <p id="modal-person" class="text-xs text-slate-500"></p>
+                </div>
+                <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center text-sm transition-colors">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="carousel-wrap flex-shrink-0">
+                <div class="carousel-track" id="carousel-track"></div>
+                <button class="carousel-btn prev" onclick="slidePrev()"><i class="fa-solid fa-chevron-left"></i></button>
+                <button class="carousel-btn next" onclick="slideNext()"><i class="fa-solid fa-chevron-right"></i></button>
+                <div class="slide-counter" id="slide-counter">1 / 1</div>
+            </div>
+
+            <div class="thumb-strip" id="thumb-strip"></div>
+
+            <div class="modal-scroll">
+                <div class="p-5 space-y-4">
+
+                    <div id="modal-tags" class="flex flex-wrap gap-1.5"></div>
+
+                    <div class="space-y-1">
+                        <p class="text-[10px] font-black text-slate-400 tracking-widest uppercase">得意なサポート</p>
+                        <p id="modal-support" class="text-sm text-slate-700 leading-relaxed"></p>
+                        <p id="modal-area" class="text-xs text-slate-400 flex items-center gap-1 mt-1">
+                            <i class="fa-solid fa-location-dot text-rose-400"></i>
+                            <span id="modal-area-text"></span>
+                        </p>
+                    </div>
+
+                    <div class="p-3 rounded-2xl bg-amber-50 border border-amber-200">
+                        <p class="text-xs font-black text-amber-700 mb-1">🎁 守成会員特典（「守成クラブを見た」で適用）</p>
+                        <p id="modal-benefit" class="text-sm font-bold text-amber-900"></p>
+                    </div>
+
+                    <div id="modal-cta" class="space-y-2.5 pt-1"></div>
+
+                    <button id="modal-copy-btn" class="w-full py-3 rounded-2xl bg-slate-900 hover:bg-slate-700 text-white font-bold text-sm flex items-center justify-center gap-2 active:scale-[0.98] transition-all">
+                        <i class="fa-solid fa-copy"></i> 仲間へ紹介文をコピー
+                    </button>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════ -->
+    <!-- JavaScript                                     -->
+    <!-- ═══════════════════════════════════════════════ -->
+    <script>
+        // ── Member data ──────────────────────────────────────────────
+        const IMG = '画像/写真　美容と健康/';
+
+        const members = {
+            yuidocoro: {
+                name: 'ゆいどころ整体',
+                person: '比嘉 夏希',
+                tags: [
+                    { label: '肩こり・腰痛・姿勢', cls: 'bg-blue-100 text-blue-800 border-blue-200' },
+                    { label: 'むくみ・疲労回復',   cls: 'bg-rose-100 text-rose-800 border-rose-200' },
+                ],
+                support: '肩こりケア、腰痛ケア、産後の痛みケア、不眠の方、疲労回復を筋膜ケアでアプローチします。',
+                area: '北中城村にサロンあり。県内全域出張可能',
+                benefit: '出張料無料でご対応致します',
+                photos: Array.from({length: 12}, (_, i) =>
+                    `${IMG}比嘉夏希さん写真/LINE_ALBUM_顔写真、ポスター・コンテンツ素材用_260630_${i+1}.jpg`),
+                cta: [
+                    { label: 'LINEで気軽に相談・予約', url: 'https://lin.ee/yCRg3GX', icon: 'fa-brands fa-line', cls: 'bg-emerald-500 hover:bg-emerald-400' },
+                    { label: '守成メンバー専用LINE', url: 'https://line.me/ti/p/ulu6viJZUG', icon: 'fa-brands fa-line', cls: 'bg-emerald-700 hover:bg-emerald-600' },
+                ],
+                referralKey: 'ゆいどころ整体',
+            },
+            rena: {
+                name: 'レナ沖縄出張トレーナー🤸',
+                person: '又吉 レナ',
+                tags: [
+                    { label: '運動不足・体力づくり',   cls: 'bg-green-100 text-green-800 border-green-200' },
+                    { label: '肩こり・腰痛・姿勢',    cls: 'bg-blue-100 text-blue-800 border-blue-200' },
+                    { label: 'パフォーマンスアップ',   cls: 'bg-amber-100 text-amber-800 border-amber-200' },
+                ],
+                support: '身体機能改善・症状へアプローチしない身體へのアプローチ・日常のパフォーマンスアップ・ライフパフォーマンスアップ・スポーツパフォーマンスアップ',
+                area: '沖縄県内外出張可',
+                benefit: '「守成クラブを見た」とご連絡ください',
+                photos: Array.from({length: 8}, (_, i) =>
+                    `${IMG}又吉レナさん写真/LINE_ALBUM_レナ沖縄出張トレーナー_260630_${i+1}.jpg`),
+                cta: [
+                    { label: 'Instagramで相談・予約', url: 'https://www.instagram.com/rena_trainer.oki', icon: 'fa-brands fa-instagram', cls: 'bg-gradient-to-r from-orange-500 via-pink-500 to-purple-600' },
+                ],
+                referralKey: 'レナ沖縄出張トレナ',
+            },
+            anrin: {
+                name: 'ANRINプロダクション',
+                person: '紫あゆな',
+                tags: [
+                    { label: 'ラジオ・司会・発信',  cls: 'bg-purple-100 text-purple-800 border-purple-200' },
+                    { label: '健康・栄養・体質改善',  cls: 'bg-amber-100 text-amber-800 border-amber-200' },
+                    { label: '観光・通訳・英語',  cls: 'bg-cyan-100 text-cyan-800 border-cyan-200' },
+                ],
+                support: 'ラジオ（健康の為の栄養研究・体質改善）・司会・通訳・英語教室',
+                area: '読谷村、沖縄市、那覇市、津堅島、浦添市',
+                benefit: 'FM読谷・FMコザ・オキラジ 紫あゆなの番組に優先的にゲスト出演できます',
+                photos: Array.from({length: 3}, (_, i) =>
+                    `${IMG}あゆなさん写真/LINE_ALBUM_顔写真、ポスター・コンテンツ素材用_260630_${i+1}.jpg`),
+                cta: [
+                    { label: 'Instagram DMで相談する', url: 'https://www.instagram.com/369murasakiayuna', icon: 'fa-brands fa-instagram', cls: 'bg-gradient-to-r from-orange-500 via-pink-500 to-purple-600' },
+                ],
+                referralKey: 'anrinプロダクシ',
+            },
+            mirror: {
+                name: '出張エステ〜Mirror〜',
+                person: '具志堅 絵理子',
+                tags: [
+                    { label: 'むくみ・オイルトリートメント', cls: 'bg-rose-100 text-rose-800 border-rose-200' },
+                ],
+                support: '姿勢調整オイルトリートメント',
+                area: '名護市にサロンあり。沖縄県内出張OK',
+                benefit: '守成クラブの方 割引あり',
+                photos: Array.from({length: 3}, (_, i) =>
+                    `${IMG}絵理子さん写真/LINE_ALBUM_顔写真、ポスター・コンテンツ素材用_260630_${i+1}.jpg`),
+                cta: [
+                    { label: 'Instagramで相談する', url: 'https://www.instagram.com/mirror_eriko.', icon: 'fa-brands fa-instagram', cls: 'bg-gradient-to-r from-orange-500 via-pink-500 to-purple-600' },
+                ],
+                referralKey: '出張エステmirro',
+            },
+        };
+
+        // ── Referral texts ───────────────────────────────────────────
+        const referralTexts = {
+            'ゆいどころ整体': `【やんばる守成クラブ・メンバー紹介】
+「ゆいどころ整体」の比嘉夏希さんをご紹介します！
+肩こりケア、腰痛ケア、産後の痛みケア、不眠の方、疲労回復を筋膜ケアでアプローチします。（北中城村にサロンあり。県内全域出張可能）
+「守成クラブを見た」と連絡すると、会員特典（出張料無料でご対応致します）が受けられます！ぜひ一度ご相談ください！
+▼公式LINEでのご予約はこちら:
+https://lin.ee/yCRg3GX
+（※守成メンバー用個人LINE: https://line.me/ti/p/ulu6viJZUG）`,
+
+            'レナ沖縄出張トレナ': `【やんばる守成クラブ・メンバー紹介】
+「レナ沖縄出張トレーナー」の又吉レナさんをご紹介します！
+身体機能改善、症状へアプローチしない身體へのアプローチ、日常・ライフ・スポーツのパフォーマンスアップをサポートしてくれます。（沖縄県内外出張可）
+「守成クラブを見た」とご連絡ください！ぜひ一度ご相談ください！
+▼Instagramでのご予約・お問合せはこちら:
+https://www.instagram.com/rena_trainer.oki`,
+
+            'anrinプロダクシ': `【やんばる守成クラブ・メンバー紹介】
+「ANRINプロダクション」の紫あゆなさんをご紹介します！
+ラジオ（健康の為の栄養研究・体質改善）、司会、通訳、英語教室などで幅広く活躍されています。（読谷村、沖縄市、那覇市、津堅島、浦添市）
+「守成クラブを見た」と連絡すると、会員特典（FM読谷、FMコザ、オキラジの紫あゆなの番組に優先的にゲスト出演出来ます）が受けられます！ぜひ一度ご相談ください！
+▼Instagram DMでのお問合せはこちら:
+https://www.instagram.com/369murasakiayuna`,
+
+            '出張エステmirro': `【やんばる守成クラブ・メンバー紹介】
+「出張エステ〜Mirror〜」の具志堅絵理子さんをご紹介します！
+姿勢調整オイルトリートメントでお身体を優しくほぐしてくれます。（名護市・沖縄県内出張OK）
+「守成クラブを見た」と連絡すると、会員特典（守成クラブの方 割引あり）が受けられます！ぜひ一度ご相談ください！
+▼Instagramでのお問合せはこちら:
+https://www.instagram.com/mirror_eriko.`,
+        };
+
+        // ── お悩みワンタップ検索 ─────────────────────────────
+        let selectedNeed = 'all';
+        const NEED_IDS = ['karada','tsukare','mukumi','undo','hada','pr'];
+
+        function selectNeed(need) {
+            // 同じボタンをもう一度タップしたら解除（全表示に戻る）
+            selectedNeed = (selectedNeed === need) ? 'all' : need;
+
+            NEED_IDS.forEach(n => {
+                document.getElementById(`need-${n}`).classList.toggle('active', n === selectedNeed);
+            });
+
+            let visible = 0;
+            document.querySelectorAll('.member-card').forEach(card => {
+                const needs = card.dataset.needs.split(',');
+                const show = selectedNeed === 'all' || needs.includes(selectedNeed);
+                card.style.display = show ? 'block' : 'none';
+                if (show) visible++;
+            });
+
+            document.getElementById('empty-state').classList.toggle('hidden', visible > 0);
+            document.getElementById('result-count').innerHTML =
+                selectedNeed === 'all'
+                    ? `<i class="fa-solid fa-user-group text-[#003366]"></i> 4名の専門家を表示中`
+                    : `<i class="fa-solid fa-user-check text-emerald-600"></i> あなたのお悩みに <strong>${visible}名</strong> が対応できます`;
+        }
+
+        // ── Modal ────────────────────────────────────────────────────
+        let currentMember = null;
+        let currentSlide = 0;
+
+        function openModal(key) {
+            const m = members[key];
+            if (!m) return;
+            currentMember = key;
+            currentSlide = 0;
+
+            document.getElementById('modal-name').textContent = m.name;
+            document.getElementById('modal-person').textContent = m.person;
+
+            document.getElementById('modal-tags').innerHTML = m.tags
+                .map(t => `<span class="px-2 py-0.5 rounded text-[10px] font-bold border ${t.cls}">${t.label}</span>`)
+                .join('');
+
+            document.getElementById('modal-support').textContent = m.support;
+            document.getElementById('modal-area-text').textContent = m.area;
+            document.getElementById('modal-benefit').textContent = m.benefit;
+
+            document.getElementById('modal-cta').innerHTML = m.cta.map(c => `
+                <a href="${c.url}" target="_blank"
+                   class="flex items-center justify-center gap-2 w-full py-3 rounded-2xl text-white font-bold text-sm ${c.cls} transition-opacity active:opacity-80">
+                    <i class="${c.icon}"></i> ${c.label}
+                </a>
+            `).join('');
+
+            document.getElementById('modal-copy-btn').onclick = () => copyReferral(m.referralKey);
+
+            const track = document.getElementById('carousel-track');
+            track.innerHTML = m.photos.map(src =>
+                `<img src="${src}" alt="${m.name}" loading="lazy">`
+            ).join('');
+            track.style.transform = 'translateX(0)';
+
+            const strip = document.getElementById('thumb-strip');
+            strip.innerHTML = m.photos.map((src, i) =>
+                `<img src="${src}" alt="photo ${i+1}" class="${i===0?'active':''}" onclick="goToSlide(${i})" loading="lazy">`
+            ).join('');
+
+            updateCounter();
+
+            document.querySelector('.carousel-btn.prev').style.display = m.photos.length > 1 ? 'flex' : 'none';
+            document.querySelector('.carousel-btn.next').style.display = m.photos.length > 1 ? 'flex' : 'none';
+            document.querySelector('.thumb-strip').style.display = m.photos.length > 1 ? 'flex' : 'none';
+
+            document.getElementById('modal').classList.add('open');
+            document.body.style.overflow = 'hidden';
+
+            initSwipe();
+        }
+
+        function closeModal() {
+            document.getElementById('modal').classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        function handleModalBgClick(e) {
+            if (e.target === document.getElementById('modal')) closeModal();
+        }
+
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+        function goToSlide(n) {
+            const m = members[currentMember];
+            if (!m) return;
+            currentSlide = Math.max(0, Math.min(n, m.photos.length - 1));
+            document.getElementById('carousel-track').style.transform = `translateX(-${currentSlide * 100}%)`;
+            document.querySelectorAll('.thumb-strip img').forEach((img, i) => {
+                img.classList.toggle('active', i === currentSlide);
+            });
+            const thumb = document.querySelectorAll('.thumb-strip img')[currentSlide];
+            if (thumb) thumb.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+            updateCounter();
+        }
+
+        function slidePrev() { goToSlide(currentSlide - 1); }
+        function slideNext() { goToSlide(currentSlide + 1); }
+
+        function updateCounter() {
+            const m = members[currentMember];
+            if (!m) return;
+            document.getElementById('slide-counter').textContent = `${currentSlide + 1} / ${m.photos.length}`;
+        }
+
+        function initSwipe() {
+            const wrap = document.querySelector('.carousel-wrap');
+            let startX = 0;
+            wrap.ontouchstart = e => { startX = e.touches[0].clientX; };
+            wrap.ontouchend = e => {
+                const dx = e.changedTouches[0].clientX - startX;
+                if (Math.abs(dx) > 40) dx < 0 ? slideNext() : slidePrev();
+            };
+        }
+
+        // ── Copy referral text ───────────────────────────────────────
+        function copyReferral(key) {
+            const text = referralTexts[key];
+            if (!text) return;
+            navigator.clipboard.writeText(text).then(showToast).catch(() => {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                document.body.appendChild(ta);
+                ta.select();
+                try { document.execCommand('copy'); showToast(); } catch (_) {
+                    alert('コピーできませんでした:\n\n' + text);
+                }
+                document.body.removeChild(ta);
+            });
+        }
+
+        function showToast() {
+            const t = document.getElementById('toast');
+            t.style.opacity = '1';
+            setTimeout(() => { t.style.opacity = '0'; }, 2200);
+        }
+    </script>
+</body>
+</html>
