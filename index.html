@@ -453,36 +453,52 @@
                 </div>
 
                 <!-- ⑤ もとぶ糀の里工房みら -->
-                <div class="member-card bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4"
+                <div class="member-card rounded-2xl overflow-hidden border border-slate-200 shadow-md bg-white"
                      data-category="skin,health,travel,media"
                      data-problems="むくみ冷え,肌荒れ,発酵食事,沖縄観光">
-                    <div class="flex justify-between items-start">
-                        <div>
-                            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-orange-100 text-orange-800 border-orange-200 border">お肌・スキンケア</span>
-                            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-100 text-amber-800 border-amber-200 border">健康・食事・発酵</span>
-                            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-cyan-100 text-cyan-800 border-cyan-200 border">旅行・観光・体験</span>
-                            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-purple-100 text-purple-800 border-purple-200 border">イベント・発信</span>
-                            <h3 class="text-base font-bold text-slate-900 mt-1.5">もとぶ糀の里工房みら</h3>
-                            <p class="text-xs text-slate-500">嘉手苅舞子</p>
+
+                    <div class="hero-photo-wrap" onclick="openModal('mira')">
+                        <img src="画像/写真　美容と健康/もとぶ糀写真/LINE_ALBUM_顔写真、ポスター・コンテンツ素材用_260630_2.jpg"
+                             style="object-position: 50% 30%;"
+                             alt="もとぶ糀の里工房みら 嘉手苅舞子" loading="lazy">
+                        <div class="photo-count-badge">
+                            <i class="fa-solid fa-images" style="font-size:9px;"></i> 2枚
                         </div>
-                        <div class="w-10 h-10 rounded-full bg-slate-50 text-slate-600 border border-slate-200 flex items-center justify-center font-bold text-sm font-outfit shadow-inner">
-                            ま
-                        </div>
-                    </div>
-                    <div class="space-y-2 text-xs text-slate-600">
-                        <p class="leading-relaxed"><strong>📌 得意なサポート:</strong><br>手前味噌ワークショップ　酵素シロップ作りなど　（本部町　名護市）</p>
-                        <div class="p-2.5 rounded-lg bg-emerald-50 border border-emerald-100 text-emerald-800">
-                            <span class="font-bold block">🎁 守成会員特典:</span>
-                            シークワーサーソルベ💝又はMK整体メニューを6500円→5000円になるチケットプレゼント✨
+                        <div class="hero-overlay">
+                            <h3 class="text-white font-black text-xl leading-tight drop-shadow">もとぶ糀の里工房みら</h3>
+                            <p class="text-white/75 text-xs mt-0.5 font-medium">嘉手苅 舞子</p>
+                            <div class="view-hint mt-2">
+                                <i class="fa-solid fa-images" style="font-size:9px;"></i> 施術写真・詳細を見る
+                            </div>
                         </div>
                     </div>
-                    <div class="pt-2 flex gap-2">
-                        <button onclick="copyReferral('もとぶ糀の里工房みら')" class="flex-1 py-2 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs flex items-center justify-center gap-1 active:scale-[0.98] transition-transform">
-                            <i class="fa-solid fa-copy"></i> 紹介文をコピー
-                        </button>
-                        <a href="https://lin.ee/uAP9E8AK" target="_blank" class="py-2 px-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-white font-bold text-xs flex items-center justify-center gap-1">
-                            <i class="fa-brands fa-line text-white"></i> 相談・予約
-                        </a>
+
+                    <div class="p-4 space-y-3">
+                        <div class="flex flex-wrap gap-1">
+                            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-orange-100 text-orange-800 border border-orange-200">お肌・スキンケア</span>
+                            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-100 text-amber-800 border border-amber-200">健康・食事・発酵</span>
+                            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-cyan-100 text-cyan-800 border border-cyan-200">旅行・観光・体験</span>
+                            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-purple-100 text-purple-800 border border-purple-200">イベント・発信</span>
+                        </div>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            <strong class="text-slate-800">📌 得意なサポート:</strong><br>
+                            手前味噌ワークショップ　酵素シロップ作りなど<br>
+                            <span class="text-slate-400 text-[10px]">📍 本部町 ／ 名護市</span>
+                        </p>
+                        <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-100 text-emerald-800 text-xs font-medium">
+                            🎁 <strong>守成会員特典:</strong> シークワーサーソルベ💝又はMK整体メニューを6500円→5000円になるチケットプレゼント✨
+                        </div>
+                        <div class="flex gap-2">
+                            <button onclick="copyReferral('もとぶ糀の里工房みら')" class="flex-1 py-2.5 px-3 rounded-xl bg-slate-900 hover:bg-slate-700 text-white font-bold text-xs flex items-center justify-center gap-1.5 active:scale-[0.97] transition-all">
+                                <i class="fa-solid fa-copy"></i> 紹介文コピー
+                            </button>
+                            <a href="https://lin.ee/uAP9E8AK" target="_blank" class="py-2.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-white font-bold text-xs flex items-center justify-center gap-1.5">
+                                <i class="fa-brands fa-line text-white"></i> LINE
+                            </a>
+                            <button onclick="openModal('mira')" class="py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-xs flex items-center justify-center" title="写真ギャラリー">
+                                <i class="fa-solid fa-images"></i>
+                            </button>
+                        </div>
                     </div>
                 </div>
 
@@ -683,6 +699,25 @@
                     { label: 'Instagram: @mirror_eriko.', url: 'https://www.instagram.com/mirror_eriko.', icon: 'fa-brands fa-instagram', cls: 'bg-gradient-to-r from-orange-500 via-pink-500 to-purple-600' },
                 ],
                 referralKey: '出張エステmirro',
+            },
+            mira: {
+                name: 'もとぶ糀の里工房みら',
+                person: '嘉手苅 舞子',
+                tags: [
+                    { label: 'お肌・スキンケア',  cls: 'bg-orange-100 text-orange-800 border-orange-200' },
+                    { label: '健康・食事・発酵',  cls: 'bg-amber-100 text-amber-800 border-amber-200' },
+                    { label: '旅行・観光・体験',  cls: 'bg-cyan-100 text-cyan-800 border-cyan-200' },
+                    { label: 'イベント・発信',    cls: 'bg-purple-100 text-purple-800 border-purple-200' },
+                ],
+                support: '手前味噌ワークショップ、酵素シロップ作りなど（本部町、名護市）',
+                area: '本部町・名護市など、出張可能',
+                benefit: 'シークワーサーソルベ💝又はMK整体メニューを6500円→5000円になるチケットプレゼント✨',
+                photos: Array.from({length: 2}, (_, i) =>
+                    `${IMG}もとぶ糀写真/LINE_ALBUM_顔写真、ポスター・コンテンツ素材用_260630_${i+1}.jpg`),
+                cta: [
+                    { label: '相談・予約（LINE）', url: 'https://lin.ee/uAP9E8AK', icon: 'fa-brands fa-line', cls: 'bg-emerald-500 hover:bg-emerald-400' },
+                ],
+                referralKey: 'もとぶ糀の里工房みら',
             },
         };
 
