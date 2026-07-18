@@ -256,6 +256,10 @@
                     <input id="search-input" type="text" placeholder="店名・お名前・お悩み・地域で検索"
                         class="w-full pl-9 pr-3 py-2.5 rounded-xl border border-slate-300 text-sm placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#003366]/30 focus:border-[#003366]">
                 </div>
+                <!-- 検索の手応え表示: 結果一覧は画面下にあるため、ここに件数を出して結果へ誘導する -->
+                <button id="search-feedback" onclick="scrollToMembers()" class="hidden tap-scale w-full py-2.5 rounded-xl bg-[#003366] text-white text-xs font-bold flex items-center justify-center gap-1.5">
+                    <i class="fa-solid fa-arrow-down"></i> <span id="search-feedback-text">該当メンバーを見る</span>
+                </button>
                 <div class="flex justify-end">
                     <button id="fav-toggle" class="tap-scale px-3 py-1.5 rounded-full text-[11px] font-bold border border-amber-300 bg-white text-amber-600 flex items-center gap-1 transition-all">
                         <i class="fa-regular fa-star"></i> お気に入りだけ表示
@@ -1109,6 +1113,10 @@ https://okinawamiturou.com/`,
             renderDiagnosis();
             applyFilters();
             document.getElementById('search-input').addEventListener('input', applyFilters);
+            // スマホの「検索/開く」キー（Enter）で結果一覧へジャンプ
+            document.getElementById('search-input').addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') { e.preventDefault(); scrollToMembers(); }
+            });
             document.getElementById('fav-toggle').addEventListener('click', toggleFavOnly);
             updateAllFavoriteButtons();
             const countBadge = document.getElementById('member-count-badge');
@@ -1285,6 +1293,28 @@ https://okinawamiturou.com/`,
 
             const empty = document.getElementById('empty-state');
             if (empty) empty.classList.toggle('hidden', visibleCount > 0);
+
+            // 検索中は検索ボックス直下に件数を表示（結果一覧が画面下で見えないため）
+            const feedback = document.getElementById('search-feedback');
+            const feedbackText = document.getElementById('search-feedback-text');
+            if (feedback && feedbackText) {
+                if (searchTerm && visibleCount > 0) {
+                    feedbackText.textContent = `該当 ${visibleCount}名 — タップして結果を見る`;
+                    feedback.classList.remove('hidden');
+                } else if (searchTerm && visibleCount === 0) {
+                    feedbackText.textContent = '該当なし — 言葉を変えてみてください';
+                    feedback.classList.remove('hidden');
+                } else {
+                    feedback.classList.add('hidden');
+                }
+            }
+        }
+
+        // 結果一覧へスクロール（スマホはキーボードも閉じる）
+        // behavior:'smooth'は一部環境（バックグラウンドタブ等）で動かないため即時スクロールにする
+        function scrollToMembers() {
+            document.getElementById('search-input').blur();
+            document.getElementById('members-list').scrollIntoView({ behavior: 'auto', block: 'start' });
         }
 
         function resetAllFilters() {
