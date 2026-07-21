@@ -31,6 +31,13 @@
             transition: transform 0.4s ease;
             display: block;
         }
+        /* 個別の顔位置調整 */
+        [data-id="meguri"] .hero-photo-wrap img {
+            object-position: 75% 5% !important;
+        }
+        [data-id="siesta"] .hero-photo-wrap img {
+            object-position: center 20% !important;
+        }
         .hero-photo-wrap:active img { transform: scale(1.03); }
 
         .hero-overlay {
@@ -319,9 +326,9 @@
                 <!-- ① ゆいどころ整体 -->
                 <div class="member-card rounded-2xl overflow-hidden border border-slate-200 shadow-md bg-white"
                      data-id="yuidocoro"
-                     data-category="pain,relaxation"
-                     data-problems="肩こり,腰痛,姿勢改善,慢性疲労,むくみ冷え,リフレッシュ"
-                     data-scenes="shoulder,heavy,golf">
+                     data-category="pain,relaxation,diet,skin,health"
+                     data-problems="肩こり,腰痛,姿勢改善,慢性疲労,むくみ冷え,リンパケア,リフレッシュ,運動不足,体力向上,肌荒れ,発酵食事"
+                     data-scenes="shoulder,heavy,golf,appearance">
 
                     <div class="hero-photo-wrap" onclick="openModal('yuidocoro')">
                         <img src="画像/写真　美容と健康/比嘉夏希さん写真/LINE_ALBUM_顔写真、ポスター・コンテンツ素材用_260630_1.jpg"
@@ -345,6 +352,9 @@
                         <div class="flex flex-wrap gap-1">
                             <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-blue-100 text-blue-800 border border-blue-200">肩こり・腰痛・姿勢</span>
                             <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-rose-100 text-rose-800 border border-rose-200">むくみ・エステ</span>
+                            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-green-100 text-green-800 border border-green-200">運動不足・体力づくり</span>
+                            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-orange-100 text-orange-800 border border-orange-200">お肌・スキンケア</span>
+                            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-100 text-amber-800 border border-amber-200">健康・食事・発酵</span>
                         </div>
                         <p class="text-xs text-slate-600 leading-relaxed">
                             <strong class="text-slate-800">📌 得意なサポート:</strong><br>
@@ -612,14 +622,13 @@
                      data-scenes="shoulder,heavy,golf">
 
                     <div class="hero-photo-wrap" onclick="openModal('mk')">
-                        <img src="画像/写真　美容と健康/もとぶ糀写真/LINE_ALBUM_顔写真、ポスター・コンテンツ素材用_260630_2.jpg"
-                             style="object-position: 50% 30%;"
+                        <img src="画像/写真　美容と健康/MK整体/S__7176261_0.jpg"
                              alt="MＫストレッチ&コンディショニング 嘉手苅舞子" loading="lazy">
                         <button class="fav-badge" data-fav-id="mk" onclick="toggleFavorite('mk', event)" aria-label="お気に入り登録">
                             <i class="fa-regular fa-star"></i>
                         </button>
                         <div class="photo-count-badge">
-                            <i class="fa-solid fa-images" style="font-size:9px;"></i> 2枚
+                            <i class="fa-solid fa-images" style="font-size:9px;"></i> 3枚
                         </div>
                         <div class="hero-overlay">
                             <h3 class="text-white font-black text-xl leading-tight drop-shadow">MＫストレッチ&コンディショニング</h3>
@@ -736,7 +745,7 @@
                             <i class="fa-regular fa-star"></i>
                         </button>
                         <div class="photo-count-badge">
-                            <i class="fa-solid fa-images" style="font-size:9px;"></i> 1枚
+                            <i class="fa-solid fa-images" style="font-size:9px;"></i> 8枚
                         </div>
                         <div class="hero-overlay">
                             <h3 class="text-white font-black text-xl leading-tight drop-shadow">まほうの足</h3>
@@ -893,6 +902,178 @@
                     </div>
                 </div>
 
+                <!-- ⑪ 巡-meguri- -->
+                <div class="member-card rounded-2xl overflow-hidden border border-slate-200 shadow-md bg-white"
+                     data-id="meguri"
+                     data-category="pain,relaxation,health"
+                     data-problems="肩こり,慢性疲労,むくみ冷え,リンパケア,リフレッシュ,発酵食事"
+                     data-scenes="shoulder,heavy,appearance">
+
+                    <div class="hero-photo-wrap" onclick="openModal('meguri')">
+                        <img src="画像/写真　美容と健康/仲川沙希子さん/meguri_processed.jpg"
+                             alt="巡-meguri- 仲川沙希子" loading="lazy">
+                        <button class="fav-badge" data-fav-id="meguri" onclick="toggleFavorite('meguri', event)" aria-label="お気に入り登録">
+                            <i class="fa-regular fa-star"></i>
+                        </button>
+                        <div class="photo-count-badge">
+                            <i class="fa-solid fa-images" style="font-size:9px;"></i> 9枚
+                        </div>
+                        <div class="hero-overlay">
+                            <h3 class="text-white font-black text-xl leading-tight drop-shadow">巡-meguri-</h3>
+                            <p class="text-white/75 text-xs mt-0.5 font-medium">仲川 沙希子</p>
+                            <div class="view-hint mt-2">
+                                <i class="fa-solid fa-images" style="font-size:9px;"></i> 写真・詳細を見る
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-4 space-y-3">
+                        <div class="flex flex-wrap gap-1">
+                            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-blue-100 text-blue-800 border border-blue-200">肩こり・腰痛・姿勢</span>
+                            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-rose-100 text-rose-800 border border-rose-200">むくみ・エステ</span>
+                            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-100 text-amber-800 border border-amber-200">健康・食事・発酵</span>
+                        </div>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            <strong class="text-slate-800">📌 得意なサポート:</strong><br>
+                            マッサージ、発酵ランチ、よもぎ蒸し、Wax脱毛、占い（名護市）<br>
+                            <span class="text-slate-400 text-[10px]">📍 名護市</span>
+                        </p>
+                        <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-100 text-emerald-800 text-xs font-medium">
+                            🎁 <strong>守成会員特典:</strong> よもぎ蒸し¥3500→¥2500
+                        </div>
+                        <div class="flex gap-2">
+                            <button onclick="copyReferral('巡meguri')" class="flex-1 py-2.5 px-3 rounded-xl bg-slate-900 hover:bg-slate-700 text-white font-bold text-xs flex items-center justify-center gap-1.5 active:scale-[0.97] transition-all">
+                                <i class="fa-solid fa-copy"></i> 紹介文コピー
+                            </button>
+                            <a href="https://www.instagram.com/meguri_hakkou?igsh=eXBkdjFrMHN1MWI1&utm_source=qr" target="_blank" class="py-2.5 px-4 rounded-xl bg-gradient-to-tr from-orange-500 via-pink-500 to-purple-600 text-white font-bold text-xs flex items-center justify-center gap-1.5">
+                                <i class="fa-brands fa-instagram"></i> IG
+                            </a>
+                            <button onclick="openModal('meguri')" class="py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-xs flex items-center justify-center" title="写真ギャラリー">
+                                <i class="fa-solid fa-images"></i>
+                            </button>
+                        </div>
+                        <button onclick="shareReferralLine('巡meguri')" class="tap-scale w-full py-2.5 px-3 rounded-xl bg-white border border-emerald-400 text-emerald-600 hover:bg-emerald-50 font-bold text-xs flex items-center justify-center gap-1.5 transition-all">
+                            <i class="fa-brands fa-line"></i> LINEで紹介を送る
+                        </button>
+                    </div>
+                </div>
+
+                <!-- ⑫ Okinawan holistic stretch -->
+                <div class="member-card rounded-2xl overflow-hidden border border-slate-200 shadow-md bg-white"
+                     data-id="okinawanho"
+                     data-category="pain,relaxation,diet,skin,health,travel,media"
+                     data-problems="肩こり,腰痛,姿勢改善,慢性疲労,むくみ冷え,リンパケア,リフレッシュ,運動不足,体力向上,肌荒れ,発酵食事,沖縄観光,イベント発信"
+                     data-scenes="shoulder,heavy,appearance,golf,tourism">
+
+                    <div class="hero-photo-wrap" onclick="openModal('okinawanho')">
+                        <img src="画像/写真　美容と健康/高良友之介さん/LINE_ALBUM_オキナワンオリスティックストレッチ高良_260721_1.jpg"
+                             alt="Okinawan holistic stretch 高良友之介" loading="lazy">
+                        <button class="fav-badge" data-fav-id="okinawanho" onclick="toggleFavorite('okinawanho', event)" aria-label="お気に入り登録">
+                            <i class="fa-regular fa-star"></i>
+                        </button>
+                        <div class="photo-count-badge">
+                            <i class="fa-solid fa-images" style="font-size:9px;"></i> 13枚
+                        </div>
+                        <div class="hero-overlay">
+                            <h3 class="text-white font-black text-xl leading-tight drop-shadow">Okinawan holistic stretch</h3>
+                            <p class="text-white/75 text-xs mt-0.5 font-medium">高良 友之介</p>
+                            <div class="view-hint mt-2">
+                                <i class="fa-solid fa-images" style="font-size:9px;"></i> 写真・詳細を見る
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-4 space-y-3">
+                        <div class="flex flex-wrap gap-1">
+                            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-blue-100 text-blue-800 border border-blue-200">肩こり・腰痛・姿勢</span>
+                            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-rose-100 text-rose-800 border border-rose-200">むくみ・エステ</span>
+                            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-green-100 text-green-800 border border-green-200">運動不足・体力づくり</span>
+                            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-orange-100 text-orange-800 border border-orange-200">お肌・スキンケア</span>
+                            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-100 text-amber-800 border border-amber-200">健康・食事・発酵</span>
+                            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-cyan-100 text-cyan-800 border border-cyan-200">旅行・観光・体験</span>
+                            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-purple-100 text-purple-800 border border-purple-200">イベント・発信</span>
+                        </div>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            <strong class="text-slate-800">📌 得意なサポート:</strong><br>
+                            肩こり・腰痛、姿勢改善、疲労回復、リラクゼーション、むくみ改善、動作改善、睡眠改善、自律神経改善などQOLの向上（那覇市、県内全域）<br>
+                            <span class="text-slate-400 text-[10px]">📍 那覇市、県内全域</span>
+                        </p>
+                        <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-100 text-emerald-800 text-xs font-medium">
+                            🎁 <strong>守成会員特典:</strong> 守成の方は体験施術をお布施性（最低場代のみ頂きます）でご提供
+                        </div>
+                        <div class="flex gap-2">
+                            <button onclick="copyReferral('okinawanho')" class="flex-1 py-2.5 px-3 rounded-xl bg-slate-900 hover:bg-slate-700 text-white font-bold text-xs flex items-center justify-center gap-1.5 active:scale-[0.97] transition-all">
+                                <i class="fa-solid fa-copy"></i> 紹介文コピー
+                            </button>
+                            <a href="https://lin.ee/qpszbtsP" target="_blank" class="py-2.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-white font-bold text-xs flex items-center justify-center gap-1.5">
+                                <i class="fa-brands fa-line"></i> LINE
+                            </a>
+                            <button onclick="openModal('okinawanho')" class="py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-xs flex items-center justify-center" title="写真ギャラリー">
+                                <i class="fa-solid fa-images"></i>
+                            </button>
+                        </div>
+                        <button onclick="shareReferralLine('okinawanho')" class="tap-scale w-full py-2.5 px-3 rounded-xl bg-white border border-emerald-400 text-emerald-600 hover:bg-emerald-50 font-bold text-xs flex items-center justify-center gap-1.5 transition-all">
+                            <i class="fa-brands fa-line"></i> LINEで紹介を送る
+                        </button>
+                    </div>
+                </div>
+
+                <!-- ⑬ リンパエステSiesta -->
+                <div class="member-card rounded-2xl overflow-hidden border border-slate-200 shadow-md bg-white"
+                     data-id="siesta"
+                     data-category="pain,relaxation,skin"
+                     data-problems="肩こり,腰痛,姿勢改善,慢性疲労,むくみ冷え,リンパケア,リフレッシュ,運動不足,肌荒れ"
+                     data-scenes="shoulder,heavy,appearance">
+
+                    <div class="hero-photo-wrap" onclick="openModal('siesta')">
+                        <img src="画像/写真　美容と健康/仲宗根尚子さん/siesta_processed.jpg"
+                             alt="リンパエステSiesta 仲宗根尚子" loading="lazy">
+                        <button class="fav-badge" data-fav-id="siesta" onclick="toggleFavorite('siesta', event)" aria-label="お気に入り登録">
+                            <i class="fa-regular fa-star"></i>
+                        </button>
+                        <div class="photo-count-badge">
+                            <i class="fa-solid fa-images" style="font-size:9px;"></i> 8枚
+                        </div>
+                        <div class="hero-overlay">
+                            <h3 class="text-white font-black text-xl leading-tight drop-shadow">リンパエステSiesta</h3>
+                            <p class="text-white/75 text-xs mt-0.5 font-medium">仲宗根 尚子</p>
+                            <div class="view-hint mt-2">
+                                <i class="fa-solid fa-images" style="font-size:9px;"></i> 写真・詳細を見る
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-4 space-y-3">
+                        <div class="flex flex-wrap gap-1">
+                            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-blue-100 text-blue-800 border border-blue-200">肩こり・腰痛・姿勢</span>
+                            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-rose-100 text-rose-800 border border-rose-200">むくみ・エステ</span>
+                            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-orange-100 text-orange-800 border border-orange-200">お肌・スキンケア</span>
+                        </div>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            <strong class="text-slate-800">📌 得意なサポート:</strong><br>
+                            リンパケア、むくみ改善、疲労回復<br>
+                            <span class="text-slate-400 text-[10px]">📍 沖縄市、恩納村、名護市（出張OK）</span>
+                        </p>
+                        <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-100 text-emerald-800 text-xs font-medium">
+                            🎁 <strong>守成会員特典:</strong> 「守成クラブを見た」とお伝えください
+                        </div>
+                        <div class="flex gap-2">
+                            <button onclick="copyReferral('リンパエステsies')" class="flex-1 py-2.5 px-3 rounded-xl bg-slate-900 hover:bg-slate-700 text-white font-bold text-xs flex items-center justify-center gap-1.5 active:scale-[0.97] transition-all">
+                                <i class="fa-solid fa-copy"></i> 紹介文コピー
+                            </button>
+                            <a href="https://beauty.hotpepper.jp/kr/slnH000587334/" target="_blank" class="py-2.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-white font-bold text-xs flex items-center justify-center gap-1.5">
+                                <i class="fa-solid fa-globe"></i> 予約(HPB)
+                            </a>
+                            <button onclick="openModal('siesta')" class="py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-xs flex items-center justify-center" title="写真ギャラリー">
+                                <i class="fa-solid fa-images"></i>
+                            </button>
+                        </div>
+                        <button onclick="shareReferralLine('リンパエステsies')" class="tap-scale w-full py-2.5 px-3 rounded-xl bg-white border border-emerald-400 text-emerald-600 hover:bg-emerald-50 font-bold text-xs flex items-center justify-center gap-1.5 transition-all">
+                            <i class="fa-brands fa-line"></i> LINEで紹介を送る
+                        </button>
+                    </div>
+                </div>
+
 
                 <!-- ============================================= -->
 
@@ -1035,6 +1216,9 @@
                 tags: [
                     { label: '肩こり・腰痛・姿勢', cls: 'bg-blue-100 text-blue-800 border-blue-200' },
                     { label: 'むくみ・エステ',     cls: 'bg-rose-100 text-rose-800 border-rose-200' },
+                    { label: '運動不足・体力づくり', cls: 'bg-green-100 text-green-800 border-green-200' },
+                    { label: 'お肌・スキンケア',   cls: 'bg-orange-100 text-orange-800 border-orange-200' },
+                    { label: '健康・食事・発酵',   cls: 'bg-amber-100 text-amber-800 border-amber-200' },
                 ],
                 support: '肩こりケア、腰痛ケア、産後の痛みケア、不眠の方、疲労回復を筋膜ケアでアプローチします。',
                 area: '北中城村にサロンあり。県内全域出張可能',
@@ -1046,9 +1230,9 @@
                     { label: '守成メンバー専用LINE', url: 'https://line.me/ti/p/ulu6viJZUG', icon: 'fa-brands fa-line', cls: 'bg-emerald-700 hover:bg-emerald-600' },
                 ],
                 referralKey: 'ゆいどころ整体',
-                categories: ['pain', 'relaxation'],
-                problems: ['肩こり', '腰痛', '姿勢改善', '慢性疲労', 'むくみ冷え', 'リフレッシュ'],
-                scenes: ['shoulder', 'heavy', 'golf'],
+                categories: ['pain', 'relaxation', 'diet', 'skin', 'health'],
+                problems: ['肩こり', '腰痛', '姿勢改善', '慢性疲労', 'むくみ冷え', 'リンパケア', 'リフレッシュ', '運動不足', '体力向上', '肌荒れ', '発酵食事'],
+                scenes: ['shoulder', 'heavy', 'golf', 'appearance'],
             },
             rena: {
                 name: 'レナ沖縄出張トレーナー🤸',
@@ -1149,8 +1333,9 @@
                 benefit: `施術後、発酵食品プレゼント💝
 もとぶ糀ワークショップの割引チケット`,
                 photos: [
-                    `${IMG}もとぶ糀写真/LINE_ALBUM_顔写真、ポスター・コンテンツ素材用_260630_2.jpg`,
-                    `${IMG}もとぶ糀写真/LINE_ALBUM_顔写真、ポスター・コンテンツ素材用_260630_1.jpg`,
+                    `${IMG}MK整体/S__7176261_0.jpg`,
+                    `${IMG}MK整体/S__7176262_0.jpg`,
+                    `${IMG}MK整体/LINE_ALBUM_顔写真、ポスター・コンテンツ素材用_260630_2のコピー.jpg`,
                 ],
                 cta: [
                     { label: 'LINEで相談・予約', url: 'https://lin.ee/TC4kzBN', icon: 'fa-brands fa-line', cls: 'bg-emerald-500 hover:bg-emerald-400' },
@@ -1199,6 +1384,13 @@
                 benefit: '守成クラブとおっしゃってくださると、15000円→10000円',
                 photos: [
                     `${IMG}冨樫さん写真/togashi_processed.jpg`,
+                    `${IMG}冨樫さん写真/togashi_1.jpg`,
+                    `${IMG}冨樫さん写真/S__37052424_0.jpg`,
+                    `${IMG}冨樫さん写真/S__37052425_0.jpg`,
+                    `${IMG}冨樫さん写真/S__37052426.jpg`,
+                    `${IMG}冨樫さん写真/S__37052427_0.jpg`,
+                    `${IMG}冨樫さん写真/S__37052429_0.jpg`,
+                    `${IMG}冨樫さん写真/S__37052430.jpg`,
                 ],
                 cta: [
                     { label: '相談・予約（LINE）', url: 'https://lin.ee/owN2l14', icon: 'fa-brands fa-line', cls: 'bg-emerald-500 hover:bg-emerald-400' },
@@ -1252,6 +1444,82 @@
                 categories: ['pain'],
                 problems: ['肩こり', '腰痛', '姿勢改善', '慢性疲労', 'むくみ冷え', 'リフレッシュ'],
                 scenes: ['shoulder', 'heavy', 'golf'],
+            },
+            meguri: {
+                name: '巡-meguri-',
+                person: '仲川 沙希子',
+                tags: [
+                    { label: '肩こり・腰痛・姿勢', cls: 'bg-blue-100 text-blue-800 border-blue-200' },
+                    { label: 'むくみ・エステ',     cls: 'bg-rose-100 text-rose-800 border-rose-200' },
+                    { label: '健康・食事・発酵',   cls: 'bg-amber-100 text-amber-800 border-amber-200' },
+                ],
+                support: 'マッサージ、発酵ランチ、よもぎ蒸し、Wax脱毛、占い（名護市）',
+                area: '名護市',
+                benefit: 'よもぎ蒸し¥3500→¥2500',
+                photos: [
+                    `${IMG}仲川沙希子さん/S__17235991_0.jpg`,
+                    `${IMG}仲川沙希子さん/S__17235986_0.jpg`,
+                    `${IMG}仲川沙希子さん/S__17235987_0.jpg`,
+                    `${IMG}仲川沙希子さん/S__17235988_0.jpg`,
+                    `${IMG}仲川沙希子さん/S__17235989_0.jpg`,
+                    `${IMG}仲川沙希子さん/S__17235990_0.jpg`,
+                    `${IMG}仲川沙希子さん/S__17235992_0.jpg`,
+                    `${IMG}仲川沙希子さん/S__17235993_0.jpg`,
+                    `${IMG}仲川沙希子さん/S__17235994_0.jpg`,
+                ],
+                cta: [
+                    { label: 'Instagram', url: 'https://www.instagram.com/meguri_hakkou?igsh=eXBkdjFrMHN1MWI1&utm_source=qr', icon: 'fa-brands fa-instagram', cls: 'bg-gradient-to-r from-orange-500 via-pink-500 to-purple-600' },
+                ],
+                referralKey: '巡meguri',
+                categories: ['pain', 'relaxation', 'health'],
+                problems: ['肩こり', '慢性疲労', 'むくみ冷え', 'リンパケア', 'リフレッシュ', '発酵食事'],
+                scenes: ['shoulder', 'heavy', 'appearance'],
+            },
+            okinawanho: {
+                name: 'Okinawan holistic stretch',
+                person: '高良 友之介',
+                tags: [
+                    { label: '肩こり・腰痛・姿勢',    cls: 'bg-blue-100 text-blue-800 border-blue-200' },
+                    { label: 'むくみ・エステ',         cls: 'bg-rose-100 text-rose-800 border-rose-200' },
+                    { label: '運動不足・体力づくり',   cls: 'bg-green-100 text-green-800 border-green-200' },
+                    { label: 'お肌・スキンケア',       cls: 'bg-orange-100 text-orange-800 border-orange-200' },
+                    { label: '健康・食事・発酵',       cls: 'bg-amber-100 text-amber-800 border-amber-200' },
+                    { label: '旅行・観光・体験',       cls: 'bg-cyan-100 text-cyan-800 border-cyan-200' },
+                    { label: 'イベント・発信',         cls: 'bg-purple-100 text-purple-800 border-purple-200' },
+                ],
+                support: '肩こり・腰痛、姿勢改善、疲労回復、リラクゼーション、むくみ改善、動作改善、睡眠改善、自律神経改善などQOLの向上（那覇市、県内全域）',
+                area: '那覇市、県内全域',
+                benefit: '守成の方は体験施術をお布施性（最低場代のみ頂きます）でご提供',
+                photos: Array.from({length: 13}, (_, i) =>
+                    `${IMG}高良友之介さん/LINE_ALBUM_オキナワンオリスティックストレッチ高良_260721_${i+1}.jpg`),
+                cta: [
+                    { label: 'LINE', url: 'https://lin.ee/qpszbtsP', icon: 'fa-brands fa-line', cls: 'bg-emerald-500 hover:bg-emerald-400' },
+                ],
+                referralKey: 'okinawanho',
+                categories: ['pain', 'relaxation', 'diet', 'skin', 'health', 'travel', 'media'],
+                problems: ['肩こり', '腰痛', '姿勢改善', '慢性疲労', 'むくみ冷え', 'リンパケア', 'リフレッシュ', '運動不足', '体力向上', '肌荒れ', '発酵食事', '沖縄観光', 'イベント発信'],
+                scenes: ['shoulder', 'heavy', 'appearance', 'golf', 'tourism'],
+            },
+            siesta: {
+                name: 'リンパエステSiesta',
+                person: '仲宗根 尚子',
+                tags: [
+                    { label: '肩こり・腰痛・姿勢', cls: 'bg-blue-100 text-blue-800 border-blue-200' },
+                    { label: 'むくみ・エステ',     cls: 'bg-rose-100 text-rose-800 border-rose-200' },
+                    { label: 'お肌・スキンケア',   cls: 'bg-orange-100 text-orange-800 border-orange-200' },
+                ],
+                support: 'リンパケア、むくみ改善、疲労回復',
+                area: '沖縄市、恩納村、名護市（出張OK）',
+                benefit: '「守成クラブを見た」とお伝えください',
+                photos: Array.from({length: 8}, (_, i) =>
+                    `${IMG}仲宗根尚子さん/LINE_ALBUM_仲宗根さんシエスタ_260716_${i+1}.jpg`),
+                cta: [
+                    { label: 'ホットペッパービューティー', url: 'https://beauty.hotpepper.jp/kr/slnH000587334/', icon: 'fa-solid fa-globe', cls: 'bg-emerald-500 hover:bg-emerald-400' },
+                ],
+                referralKey: 'リンパエステsies',
+                categories: ['pain', 'relaxation', 'skin'],
+                problems: ['肩こり', '腰痛', '姿勢改善', '慢性疲労', 'むくみ冷え', 'リンパケア', 'リフレッシュ', '運動不足', '肌荒れ'],
+                scenes: ['shoulder', 'heavy', 'appearance'],
             },
         };
 
@@ -1328,6 +1596,24 @@ https://amamaokinawa.com`,
 「守成クラブを見た」と伝えると、50分もみほぐし通常4500円→3500円&出張料金無料
 ▼お問合せ・ご予約はこちら:
 https://www.instagram.com/matsudaseitai`,
+            '巡meguri': `【やんばる守成クラブ・メンバー紹介】
+「巡-meguri-」の仲川沙希子さんをご紹介します！
+マッサージ、発酵ランチ、よもぎ蒸し、Wax脱毛、占い（名護市）
+「守成クラブを見た」と伝えると、よもぎ蒸し¥3500→¥2500
+▼お問合せ・ご予約はこちら:
+https://www.instagram.com/meguri_hakkou?igsh=eXBkdjFrMHN1MWI1&utm_source=qr`,
+            'okinawanho': `【やんばる守成クラブ・メンバー紹介】
+「Okinawan holistic stretch」の高良友之介さんをご紹介します！
+肩こり・腰痛、姿勢改善、疲労回復、リラクゼーション、むくみ改善、動作改善、睡眠改善、自律神経改善などQOLの向上（那覇市、県内全域）
+「守成クラブを見た」と伝えると、守成の方は体験施術をお布施性（最低場代のみ頂きます）でご提供
+▼お問合せ・ご予約はこちら:
+https://lin.ee/qpszbtsP`,
+            'リンパエステsies': `【やんばる守成クラブ・メンバー紹介】
+「リンパエステSiesta」の仲宗根尚子さんをご紹介します！
+リンパケア、むくみ改善、疲労回復、（沖縄市、恩納村、名護市　出張OK）
+「守成クラブを見た」とお伝えください。
+▼お問合せ・ご予約はこちら:
+https://beauty.hotpepper.jp/kr/slnH000587334/`,
         };
 
         // ── 10秒診断 選択肢（該当メンバーが1人以上いるものだけを掲載）──
