@@ -1074,6 +1074,61 @@
                     </div>
                 </div>
 
+                <!-- ⑭ haircreate U&I -->
+                <div class="member-card rounded-2xl overflow-hidden border border-slate-200 shadow-md bg-white"
+                     data-id="haircreate"
+                     data-category="relaxation,skin"
+                     data-problems="リフレッシュ,肌荒れ"
+                     data-scenes="heavy,appearance">
+
+                    <div class="hero-photo-wrap" onclick="openModal('haircreate')">
+                        <img src="画像/写真　美容と健康/俊也さんファイル/haircreate_processed.jpg"
+                             alt="haircreate U&I 喜屋武 俊也" loading="lazy">
+                        <button class="fav-badge" data-fav-id="haircreate" onclick="toggleFavorite('haircreate', event)" aria-label="お気に入り登録">
+                            <i class="fa-regular fa-star"></i>
+                        </button>
+                        <div class="photo-count-badge">
+                            <i class="fa-solid fa-images" style="font-size:9px;"></i> 8枚
+                        </div>
+                        <div class="hero-overlay">
+                            <h3 class="text-white font-black text-xl leading-tight drop-shadow">haircreate U&I</h3>
+                            <p class="text-white/75 text-xs mt-0.5 font-medium">喜屋武 俊也</p>
+                            <div class="view-hint mt-2">
+                                <i class="fa-solid fa-images" style="font-size:9px;"></i> 写真・詳細を見る
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-4 space-y-3">
+                        <div class="flex flex-wrap gap-1">
+                            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-rose-100 text-rose-800 border border-rose-200">むくみ・エステ</span>
+                            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-orange-100 text-orange-800 border border-orange-200">お肌・スキンケア</span>
+                        </div>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            <strong class="text-slate-800">📌 得意なサポート:</strong><br>
+                            髪の悩み・髪質改善・おしゃれ髪<br>
+                            <span class="text-slate-400 text-[10px]">📍 名護市</span>
+                        </p>
+                        <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-100 text-emerald-800 text-xs font-medium">
+                            🎁 <strong>守成会員特典:</strong> なし
+                        </div>
+                        <div class="flex gap-2">
+                            <button onclick="copyReferral('haircreate')" class="flex-1 py-2.5 px-3 rounded-xl bg-slate-900 hover:bg-slate-700 text-white font-bold text-xs flex items-center justify-center gap-1.5 active:scale-[0.97] transition-all">
+                                <i class="fa-solid fa-copy"></i> 紹介文コピー
+                            </button>
+                            <a href="https://u-and-i.net/" target="_blank" class="py-2.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-white font-bold text-xs flex items-center justify-center gap-1.5">
+                                <i class="fa-solid fa-globe"></i> Webサイト
+                            </a>
+                            <button onclick="openModal('haircreate')" class="py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-xs flex items-center justify-center" title="写真ギャラリー">
+                                <i class="fa-solid fa-images"></i>
+                            </button>
+                        </div>
+                        <button onclick="shareReferralLine('haircreate')" class="tap-scale w-full py-2.5 px-3 rounded-xl bg-white border border-emerald-400 text-emerald-600 hover:bg-emerald-50 font-bold text-xs flex items-center justify-center gap-1.5 transition-all">
+                            <i class="fa-brands fa-line"></i> LINEで紹介を送る
+                        </button>
+                    </div>
+                </div>
+
 
                 <!-- ============================================= -->
 
@@ -1521,6 +1576,34 @@
                 problems: ['肩こり', '腰痛', '姿勢改善', '慢性疲労', 'むくみ冷え', 'リンパケア', 'リフレッシュ', '運動不足', '肌荒れ'],
                 scenes: ['shoulder', 'heavy', 'appearance'],
             },
+            haircreate: {
+                name: 'haircreate U&I',
+                person: '喜屋武 俊也',
+                tags: [
+                    { label: 'むくみ・エステ',   cls: 'bg-rose-100 text-rose-800 border-rose-200' },
+                    { label: 'お肌・スキンケア', cls: 'bg-orange-100 text-orange-800 border-orange-200' },
+                ],
+                support: '髪の悩み・髪質改善・おしゃれ髪',
+                area: '名護市',
+                benefit: 'なし',
+                photos: [
+                    `${IMG}俊也さんファイル/haircreate_processed.jpg`,
+                    `${IMG}俊也さんファイル/LINE_ALBUM_顔写真、ポスター・コンテンツ素材用_260630_5.jpg`,
+                    `${IMG}俊也さんファイル/LINE_ALBUM_顔写真、ポスター・コンテンツ素材用_260630_6.jpg`,
+                    `${IMG}俊也さんファイル/LINE_ALBUM_顔写真、ポスター・コンテンツ素材用_260630_7.jpg`,
+                    `${IMG}俊也さんファイル/LINE_ALBUM_顔写真、ポスター・コンテンツ素材用_260630_8.jpg`,
+                    `${IMG}俊也さんファイル/LINE_ALBUM_顔写真、ポスター・コンテンツ素材用_260630_9.jpg`,
+                    `${IMG}俊也さんファイル/LINE_ALBUM_顔写真、ポスター・コンテンツ素材用_260630_10.jpg`,
+                    `${IMG}俊也さんファイル/LINE_ALBUM_顔写真、ポスター・コンテンツ素材用_260630_12.jpg`,
+                ],
+                cta: [
+                    { label: 'Webサイト', url: 'https://u-and-i.net/', icon: 'fa-solid fa-globe', cls: 'bg-emerald-500 hover:bg-emerald-400' },
+                ],
+                referralKey: 'haircreate',
+                categories: ['relaxation', 'skin'],
+                problems: ['リフレッシュ', '肌荒れ'],
+                scenes: ['heavy', 'appearance'],
+            },
         };
 
         // ── Referral texts（本番版から一字一句維持）───────────────────
@@ -1614,6 +1697,12 @@ https://lin.ee/qpszbtsP`,
 「守成クラブを見た」とお伝えください。
 ▼お問合せ・ご予約はこちら:
 https://beauty.hotpepper.jp/kr/slnH000587334/`,
+            'haircreate': `【やんばる守成クラブ・メンバー紹介】
+「haircreate  U&I」の喜屋武 俊也さんをご紹介します！
+髪の悩み・髪質改善・おしゃれ髪（名護市）
+「守成クラブを見た」と伝えると、
+▼お問合せ・ご予約はこちら:
+https://u-and-i.net/`,
         };
 
         // ── 10秒診断 選択肢（該当メンバーが1人以上いるものだけを掲載）──
