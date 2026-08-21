@@ -213,6 +213,8 @@
         }
         .fav-badge.is-fav { background: rgba(0,0,0,0.55); }
     </style>
+    <!-- 自前アクセス解析(Rondo)。個人情報なし・Cookieなし。セクション到達/クリック/LINEボタン押下を集計 -->
+    <script src="https://rondo.yuidocoro.workers.dev/heat.js" data-page="shusei-map" defer></script>
 </head>
 <body class="text-slate-800 min-h-screen">
 
@@ -239,7 +241,7 @@
         <main class="flex-1 p-4 pb-28 space-y-6">
 
             <!-- ⚡10秒おまかせ診断（目玉機能） -->
-            <section id="diagnosis" class="rounded-2xl border-2 border-amber-400 bg-gradient-to-br from-amber-50 via-white to-white p-4 shadow-sm space-y-3">
+            <section id="diagnosis" data-sec="shindan" class="rounded-2xl border-2 border-amber-400 bg-gradient-to-br from-amber-50 via-white to-white p-4 shadow-sm space-y-3">
                 <div class="flex items-center gap-1.5">
                     <span class="text-amber-500 text-lg">⚡</span>
                     <h2 class="text-sm font-black text-amber-700">忙しい方はこちら（10秒診断）</h2>
@@ -249,7 +251,7 @@
             </section>
 
             <!-- 💼シーンで探す -->
-            <section class="space-y-2">
+            <section data-sec="scene" class="space-y-2">
                 <h2 class="text-xs font-bold text-slate-500 tracking-wider flex items-center gap-1">
                     <i class="fa-solid fa-briefcase text-[#003366]"></i> 💼 シーンで探す
                 </h2>
@@ -257,7 +259,7 @@
             </section>
 
             <!-- フリーワード検索・お気に入り -->
-            <section class="space-y-2">
+            <section data-sec="search" class="space-y-2">
                 <div class="relative">
                     <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
                     <input id="search-input" type="text" placeholder="店名・お名前・お悩み・地域で検索"
@@ -275,7 +277,7 @@
             </section>
 
             <!-- ① Category filter -->
-            <section class="space-y-2">
+            <section data-sec="mokuteki" class="space-y-2">
                 <h2 class="text-xs font-bold text-slate-500 tracking-wider flex items-center gap-1">
                     <i class="fa-solid fa-layer-group text-blue-600"></i> ① 目的（部門）で絞り込む
                 </h2>
@@ -292,7 +294,7 @@
             </section>
 
             <!-- ② Problem filter -->
-            <section class="space-y-2 bg-slate-100 p-4 rounded-2xl border border-slate-200">
+            <section data-sec="onayami" class="space-y-2 bg-slate-100 p-4 rounded-2xl border border-slate-200">
                 <div class="flex justify-between items-center">
                     <h2 class="text-xs font-bold text-slate-600 tracking-wider flex items-center gap-1">
                         <i class="fa-solid fa-filter text-amber-600"></i> ② 具体的なお悩み (複数選択可)
@@ -317,7 +319,7 @@
             </section>
 
             <!-- ── Members list ── -->
-            <section id="members-list" class="space-y-5">
+            <section id="members-list" data-sec="members" class="space-y-5">
 
                 <!-- ===================================== -->
                 <!-- 実登録メンバー 5名（写真ヒーロー型）   -->
@@ -368,7 +370,7 @@
                             <button onclick="copyReferral('ゆいどころ整体')" class="flex-1 py-2.5 px-3 rounded-xl bg-slate-900 hover:bg-slate-700 text-white font-bold text-xs flex items-center justify-center gap-1.5 active:scale-[0.97] transition-all">
                                 <i class="fa-solid fa-copy"></i> 紹介文コピー
                             </button>
-                            <a href="https://lin.ee/yCRg3GX" target="_blank" class="py-2.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-white font-bold text-xs flex items-center justify-center gap-1.5">
+                            <a data-rondo-cta href="https://lin.ee/yCRg3GX" target="_blank" class="py-2.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-white font-bold text-xs flex items-center justify-center gap-1.5">
                                 <i class="fa-brands fa-line"></i> LINE
                             </a>
                             <button onclick="openModal('yuidocoro')" class="py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-xs flex items-center justify-center" title="写真ギャラリー">
@@ -597,7 +599,7 @@
                             <button onclick="copyReferral('もとぶ糀の里工房みら')" class="flex-1 py-2.5 px-3 rounded-xl bg-slate-900 hover:bg-slate-700 text-white font-bold text-xs flex items-center justify-center gap-1.5 active:scale-[0.97] transition-all">
                                 <i class="fa-solid fa-copy"></i> 紹介文コピー
                             </button>
-                            <a href="https://lin.ee/uAP9E8AK" target="_blank" class="py-2.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-white font-bold text-xs flex items-center justify-center gap-1.5">
+                            <a data-rondo-cta href="https://lin.ee/uAP9E8AK" target="_blank" class="py-2.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-white font-bold text-xs flex items-center justify-center gap-1.5">
                                 <i class="fa-brands fa-line text-white"></i> LINE
                             </a>
                             <button onclick="openModal('mira')" class="py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-xs flex items-center justify-center" title="写真ギャラリー">
@@ -661,7 +663,7 @@
                             <button onclick="copyReferral('MＫストレッチ&コンディショニング')" class="flex-1 py-2.5 px-3 rounded-xl bg-slate-900 hover:bg-slate-700 text-white font-bold text-xs flex items-center justify-center gap-1.5 active:scale-[0.97] transition-all">
                                 <i class="fa-solid fa-copy"></i> 紹介文コピー
                             </button>
-                            <a href="https://lin.ee/TC4kzBN" target="_blank" class="py-2.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-white font-bold text-xs flex items-center justify-center gap-1.5">
+                            <a data-rondo-cta href="https://lin.ee/TC4kzBN" target="_blank" class="py-2.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-white font-bold text-xs flex items-center justify-center gap-1.5">
                                 <i class="fa-brands fa-line"></i> LINE
                             </a>
                             <button onclick="openModal('mk')" class="py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-xs flex items-center justify-center" title="写真ギャラリー">
@@ -774,7 +776,7 @@
                             <button onclick="copyReferral('まほうの足')" class="flex-1 py-2.5 px-3 rounded-xl bg-slate-900 hover:bg-slate-700 text-white font-bold text-xs flex items-center justify-center gap-1.5 active:scale-[0.97] transition-all">
                                 <i class="fa-solid fa-copy"></i> 紹介文コピー
                             </button>
-                            <a href="https://lin.ee/owN2l14" target="_blank" class="py-2.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-white font-bold text-xs flex items-center justify-center gap-1.5">
+                            <a data-rondo-cta href="https://lin.ee/owN2l14" target="_blank" class="py-2.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-white font-bold text-xs flex items-center justify-center gap-1.5">
                                 <i class="fa-brands fa-line"></i> LINE
                             </a>
                             <button onclick="openModal('mahounoashi')" class="py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-xs flex items-center justify-center" title="写真ギャラリー">
@@ -1005,7 +1007,7 @@
                             <button onclick="copyReferral('okinawanho')" class="flex-1 py-2.5 px-3 rounded-xl bg-slate-900 hover:bg-slate-700 text-white font-bold text-xs flex items-center justify-center gap-1.5 active:scale-[0.97] transition-all">
                                 <i class="fa-solid fa-copy"></i> 紹介文コピー
                             </button>
-                            <a href="https://lin.ee/qpszbtsP" target="_blank" class="py-2.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-white font-bold text-xs flex items-center justify-center gap-1.5">
+                            <a data-rondo-cta href="https://lin.ee/qpszbtsP" target="_blank" class="py-2.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-white font-bold text-xs flex items-center justify-center gap-1.5">
                                 <i class="fa-brands fa-line"></i> LINE
                             </a>
                             <button onclick="openModal('okinawanho')" class="py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-xs flex items-center justify-center" title="写真ギャラリー">
@@ -2102,7 +2104,7 @@ https://u-and-i.net/`,
 
             // CTA buttons
             document.getElementById('modal-cta').innerHTML = m.cta.map(c => `
-                <a href="${c.url}" target="_blank"
+                <a href="${c.url}" target="_blank" ${/lin\.ee|line\.me/.test(c.url) ? 'data-rondo-cta' : ''}
                    class="flex items-center justify-center gap-2 w-full py-3 rounded-2xl text-white font-bold text-sm ${c.cls} transition-opacity active:opacity-80">
                     <i class="${c.icon}"></i> ${c.label}
                 </a>
